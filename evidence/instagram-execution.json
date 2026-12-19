@@ -1,0 +1,87 @@
+{
+  "engine": "n8n 2.49.9",
+  "workflow": "Aqua Flow - approved Midnight RO single test",
+  "workflowId": "AquaOnceMidRO006",
+  "timezone": "Asia/Kolkata",
+  "expression": "0 28 17 18 12 *",
+  "due": "2026-12-18T11:58:00.000Z",
+  "calls": 1,
+  "rows": [
+    {
+      "id": 1,
+      "mode": "trigger",
+      "status": "success",
+      "startedAt": "2026-12-18 11:58:00.067",
+      "stoppedAt": "2026-12-18 11:58:22.279"
+    }
+  ],
+  "receipt": {
+    "execution": 1,
+    "verified": true,
+    "account": "aquaflow58",
+    "sku": "af-006",
+    "mediaId": "18157223473549355",
+    "permalink": "https://www.instagram.com/p/DhFsxmFoGf9/",
+    "timestamp": "2026-12-18T11:58:15+0000",
+    "type": "IMAGE",
+    "sha256": "89e056576e95d7e40ec1faed5f4d735d00f0d6db1cb892153eede5425b03f8be",
+    "caption": "Our Midnight RO concept features a sleek midnight navy cabinet and a curved silver trim, paired with a vibrant vertical cyan indicator.\n\n#AquaFlow #WaterPurification #HomeAppliances",
+    "matchedPosts": 1
+  },
+  "dispatch": {
+    "id": 1,
+    "mode": "trigger",
+    "sku": "af-006",
+    "fired": "2026-12-18T11:58:00.157Z"
+  },
+  "stages": [
+    {
+      "at": "2026-12-18T11:58:06.288Z",
+      "state": "reserved"
+    },
+    {
+      "at": "2026-12-18T11:58:11.974Z",
+      "state": "container"
+    },
+    {
+      "at": "2026-12-18T11:58:12.938Z",
+      "state": "publishing"
+    },
+    {
+      "at": "2026-12-18T11:58:17.424Z",
+      "state": "created"
+    },
+    {
+      "at": "2026-12-18T11:58:21.257Z",
+      "state": "verified"
+    }
+  ],
+  "signedOut": {
+    "checkedAt": "2026-12-18T11:58:29.170Z",
+    "permalink": "https://www.instagram.com/p/DhFsxmFoGf9/",
+    "http": 200,
+    "loginRedirect": false,
+    "samePath": true,
+    "owner": true,
+    "caption": true,
+    "hasImage": true,
+    "tags": true,
+    "bodyCaption": true,
+    "hasLogin": false
+  },
+  "temporaryWorkflowShutdown": {
+    "disabled": true,
+    "at": "2026-12-18T11:58:33.595Z"
+  },
+  "finalRead": {
+    "checkedAt": "2026-12-18T11:59:27.818Z",
+    "account": "aquaflow58",
+    "mediaCount": 1,
+    "matchingPosts": 1,
+    "mediaID": "18157223473549355",
+    "exactCaption": true,
+    "permalink": "https://www.instagram.com/p/DhFsxmFoGf9/",
+    "dailyActive": false,
+    "publishGateEnabled": false
+  }
+}

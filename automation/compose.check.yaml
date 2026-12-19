@@ -1,0 +1,17 @@
+services:
+  n8n-check:
+    image: n8nio/n8n:2.49.9
+    network_mode: none
+    working_dir: /tmp
+    entrypoint: ["node"]
+    command: ["--experimental-strip-types", "/tmp/tests/n8n.mjs", "/usr/local/bin/n8n"]
+    volumes:
+      - ./n8n.json:/tmp/automation/n8n.json:ro
+      - ./listener.ts:/tmp/automation/listener.ts:ro
+      - ../tests/n8n.mjs:/tmp/tests/n8n.mjs:ro
+      - ../tests/n8n-timer.mjs:/tmp/tests/n8n-timer.mjs:ro
+      - ../tests/daily-replay.mjs:/tmp/tests/daily-replay.mjs:ro
+      - ./pipeline.ts:/tmp/automation/pipeline.ts:ro
+      - ../src/catalog.ts:/tmp/src/catalog.ts:ro
+      - ../src/store.ts:/tmp/src/store.ts:ro
+      - ../evidence/midnight-ro-review.jpg:/tmp/evidence/midnight-ro-review.jpg:ro

@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function owner(uid) { return signed() && request.auth.uid == uid; }
+    function role() { return get(/databases/$(database)/documents/access/$(request.auth.uid)).data; }
+    function admin() { return signed() && role().role == 'admin'; }
+    function dealer() { return signed() && role().role == 'dealer' && role().decision == 'approved'; }
+    match /access/{uid} {
+      allow get: if owner(uid) || admin();
+      allow list: if admin();
+    }
+    match /profiles/{uid} {
+      allow get: if owner(uid);
+      allow create, update: if owner(uid)
+        && request.resource.data.keys().hasOnly(['name','phone'])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 60
+          && request.resource.data.phone is string && request.resource.data.phone.matches('[0-9]{10}');
+    }
+    match /products/{sku} { allow read: if signed(); }
+    match /wholesale/{sku} { allow read: if admin() || dealer(); }
+    match /orders/{id} { allow read: if admin() || owner(resource.data.uid); }
+    match /serviceRequests/{id} {
+      allow read: if admin() || owner(resource.data.uid);
+      allow create: if owner(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid','sku','issue','date','status','createdAt'])
+        && request.resource.data.status == 'open' && request.resource.data.createdAt == request.time
+        && request.resource.data.issue is string && request.resource.data.issue.size() >= 5 && request.resource.data.issue.size() <= 500
+        && request.resource.data.date is timestamp && request.resource.data.date > request.time
+        && request.resource.data.sku is string && request.resource.data.sku.matches('af-[0-9]{3}')
+        && exists(/databases/$(database)/documents/products/$(request.resource.data.sku));
+    }
+  }
+}

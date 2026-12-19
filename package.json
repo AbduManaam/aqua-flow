@@ -1,0 +1,55 @@
+{
+  "name": "aquaflow-store",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12 <25"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build --mode admin && node scripts/check-build.mjs",
+    "check:config": "node scripts/check-config.mjs",
+    "check:firebase": "node scripts/check-firebase.mjs",
+    "test:production": "node tests/production.mjs",
+    "android": "npm run build && cap sync android",
+    "test": "vitest run tests/store.test.ts tests/api.test.ts tests/social.test.ts",
+    "test:rules": "firebase emulators:exec --project demo-aquaflow --only firestore \"vitest run tests/rules.test.ts\"",
+    "test:browser": "firebase emulators:exec --project demo-aquaflow --only auth,firestore \"tsx tests/browser.ts\"",
+    "seed": "tsx scripts/seed.ts",
+    "catalog:cli": "tsx scripts/firebase-catalog.mjs",
+    "api": "tsx server/local.ts",
+    "social": "tsx automation/run.ts",
+    "test:n8n": "node --import tsx tests/n8n.mjs",
+    "check:instagram": "tsx automation/check-instagram.ts",
+    "social:preview": "tsx automation/preview.ts",
+    "social:retry": "tsx automation/preview.ts --reuse"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11",
+    "@capacitor/push-notifications": "^7.0.0",
+    "capacitor-razorpay": "1.3.0",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.577.0",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/leaflet": "^1.9",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "firebase-tools": "^15",
+    "playwright-core": "^1.65.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4",
+    "typescript": "^5.9",
+    "vite": "^7",
+    "vitest": "^4"
+  }
+}
